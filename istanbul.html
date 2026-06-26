@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Istanbul Pizza og Kebab — Case Study · Mohamed Sherif</title>
+<meta name="description" content="A trilingual website concept for a real local restaurant. UX/UI case study by Mohamed Sherif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF8F4; --ink:#1A1613; --slate:#33414C; --ember:#CE4626;
+    --amber:#E0902E; --muted:#79705F; --line:#E6DECF; --card:#FFFFFF;
+    --sg:'Space Grotesk',sans-serif; --in:'Inter',sans-serif; --ar:'Tajawal',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--in);line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--ember);color:#fff}
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px}
+  .wide{max-width:1080px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.86);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;
+    align-items:center;height:74px}
+  .logo{font-family:var(--sg);font-weight:700;font-size:21px;letter-spacing:-.3px}
+  .logo span{color:var(--ember)}
+  .back{font-family:var(--sg);font-weight:500;font-size:15px;color:var(--slate);
+    display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .back:hover{color:var(--ember)}
+  .back:focus-visible{outline:2px solid var(--ember);outline-offset:4px;border-radius:3px}
+
+  .eyebrow{font-family:var(--sg);font-weight:500;font-size:15px;letter-spacing:3px;
+    text-transform:uppercase;color:var(--ember);display:flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:32px;height:2px;background:var(--ember)}
+
+  /* hero */
+  .cs-hero{padding:80px 0 60px}
+  .tagpill{display:inline-flex;align-items:center;gap:9px;font-family:var(--sg);font-weight:500;
+    font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--slate);
+    border:1.5px solid var(--slate);border-radius:100px;padding:7px 16px}
+  .tagpill .dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+  h1{font-family:var(--sg);font-weight:600;font-size:clamp(38px,6.5vw,68px);line-height:1.02;
+    letter-spacing:-1.5px;margin:26px 0 0}
+  .sub{font-size:clamp(18px,2.4vw,23px);color:#3a342d;margin-top:24px;max-width:60ch}
+  .greet{display:flex;gap:24px;flex-wrap:wrap;align-items:baseline;margin-top:34px}
+  .greet .g{font-family:var(--sg);font-weight:500;font-size:21px;color:var(--slate);
+    display:flex;align-items:baseline;gap:8px}
+  .greet .g .lbl{font-family:var(--sg);font-size:11px;letter-spacing:2px;color:var(--amber)}
+  .greet .g.ar{font-family:var(--ar);font-weight:700;font-size:24px;direction:rtl}
+  .arr{color:var(--ember);font-weight:600}
+
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:30px 0;margin-top:46px}
+  .meta .k{font-family:var(--sg);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .meta .v{font-family:var(--sg);font-weight:600;font-size:17px;margin-top:6px}
+
+  /* blocks */
+  .block{padding:54px 0}
+  .label{font-family:var(--sg);font-weight:500;font-size:14px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--ember);margin-bottom:18px}
+  h2{font-family:var(--sg);font-weight:600;font-size:clamp(26px,4vw,40px);letter-spacing:-.6px;line-height:1.1}
+  h3{font-family:var(--sg);font-weight:600;font-size:23px;letter-spacing:-.3px;margin-bottom:8px}
+  p{font-size:18px;color:#3a342d;margin-top:18px;max-width:64ch}
+  .lead{font-size:clamp(19px,2.4vw,22px)}
+  .fill{color:var(--ember);font-weight:600;background:rgba(206,70,38,.08);padding:1px 7px;border-radius:5px}
+
+  .cards{display:grid;gap:18px;margin-top:30px}
+  .gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px 30px}
+  .gcard h3{display:flex;align-items:center;gap:14px}
+  .gcard .num{font-family:var(--sg);font-weight:600;font-size:17px;color:#fff;background:var(--slate);
+    width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .gcard p{margin-top:6px;font-size:16px;color:var(--muted)}
+
+  .callout{background:var(--ink);color:#F3ECE0;border-radius:18px;padding:38px 40px;margin-top:30px}
+  .callout.ember{background:var(--ember);color:#fff}
+  .callout .q{font-family:var(--sg);font-weight:500;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.4px}
+  .callout .label{color:var(--amber);margin-bottom:12px}
+
+  .dec{display:grid;grid-template-columns:64px 1fr;gap:24px;padding:28px 0;border-top:1px solid var(--line)}
+  .dec:last-child{border-bottom:1px solid var(--line)}
+  .dec .n{font-family:var(--sg);font-weight:600;font-size:38px;color:var(--ember);line-height:1}
+  .dec p{margin-top:8px}
+  .rej{margin-top:14px;font-size:16px;color:var(--slate);border-left:3px solid var(--amber);padding-left:16px}
+  .rej b{color:var(--ember)}
+
+  .ph{border:2px dashed #C9BEA8;border-radius:14px;background:
+    repeating-linear-gradient(45deg,#F2ECE0,#F2ECE0 14px,#F6F1E7 14px,#F6F1E7 28px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:#A2967F;min-height:280px;text-align:center;padding:24px}
+  .ph .ico{font-size:38px;opacity:.75}
+  .ph .pl{font-family:var(--sg);font-weight:500;font-size:16px;color:#8C806B}
+  .ph .sz{font-family:var(--sg);font-size:13px;letter-spacing:1px;color:#B4A88F}
+  .stack{display:grid;gap:22px;margin-top:30px}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px}
+  .compare .head{font-family:var(--sg);font-weight:600;font-size:19px;display:flex;
+    justify-content:space-between;margin-bottom:12px}
+  .compare .ph{min-height:420px}
+
+  .sw-row{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px}
+  .sw{border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .sw .chip{height:88px}
+  .sw .m{padding:11px 13px;background:#fff}
+  .sw .nm{font-family:var(--sg);font-weight:600;font-size:15px}
+  .sw .hex{font-family:var(--sg);font-size:12px;color:var(--muted);letter-spacing:.5px}
+
+  ul.clean{list-style:none;margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  ul.clean li{display:flex;gap:14px;font-size:18px;color:#3a342d}
+  ul.clean li .b{color:var(--ember);font-family:var(--sg);font-weight:600}
+
+  .cs-foot{background:var(--ink);color:var(--paper);text-align:center;padding:clamp(50px,7vw,80px) 28px;
+    border-radius:28px;margin:30px auto 60px;max-width:1024px}
+  .cs-foot h2{color:#fff}
+  .cs-foot p{color:#B9AE9B;margin:18px auto 30px;max-width:42ch}
+  .cs-foot .btn{font-family:var(--sg);font-weight:500;font-size:16px;padding:15px 30px;border-radius:100px;
+    background:var(--ember);color:#fff;display:inline-block;transition:background .2s,color .2s}
+  .cs-foot .btn:hover{background:var(--amber);color:var(--ink)}
+  .cs-foot .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:680px){
+    .meta{grid-template-columns:repeat(2,1fr)}
+    .compare{grid-template-columns:1fr}
+    .sw-row{grid-template-columns:repeat(3,1fr)}
+    .dec{grid-template-columns:48px 1fr;gap:16px}
+    .block{padding:42px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">Mohamed<span>.</span></a>
+    <a href="index.html" class="back"><span class="arr">&larr;</span> Back to work</a>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <span class="tagpill reveal"><span class="dot"></span>Concept Project</span>
+    <h1 class="reveal">Istanbul Pizza og Kebab</h1>
+    <p class="sub reveal">Giving a real local restaurant its first digital home — a trilingual website designed around the three audiences who actually eat here.</p>
+    <div class="greet reveal">
+      <div class="g"><span class="lbl">NO</span>Velkommen <span class="arr">&rarr;</span></div>
+      <div class="g"><span class="lbl">EN</span>Welcome <span class="arr">&rarr;</span></div>
+      <div class="g ar"><span class="arr">&larr;</span> مرحباً <span class="lbl">AR</span></div>
+    </div>
+    <div class="meta reveal">
+      <div><div class="k">Role</div><div class="v">UX / UI Designer</div></div>
+      <div><div class="k">Type</div><div class="v">Self-initiated</div></div>
+      <div><div class="k">Timeline</div><div class="v"><span class="fill">[2 weeks]</span></div></div>
+      <div><div class="k">Languages</div><div class="v">NO · EN · AR</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- hero image -->
+<div class="wrap wide reveal">
+  <div class="ph" style="min-height:440px">
+    <div class="ico">&#9638;</div>
+    <div class="pl">Hero mockup — the trilingual homepage on a phone</div>
+    <div class="sz">drop your strongest screenshot here</div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">01 — Overview</div>
+    <h2 class="reveal">A busy restaurant that was invisible online</h2>
+    <p class="lead reveal">Istanbul Pizza og Kebab is an established restaurant in <span class="fill">[area]</span> with loyal walk-in customers — but no real digital presence. Anyone searching online finds almost nothing: no menu, no hours, no reason to choose it. I took this on as a self-initiated concept to answer one question: what should this restaurant's website actually be?</p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">02 — The problem</div>
+    <h2 class="reveal">Invisible online costs real customers</h2>
+    <p class="reveal">A business can be busy in person and still be invisible online. For a food spot, that gap costs the customers who check a menu before deciding where to go.</p>
+    <div class="cards reveal">
+      <div class="gcard"><h3><span class="num">1</span>No discoverability</h3><p>No proper site means no answer to the basics: menu, prices, hours, location.</p></div>
+      <div class="gcard"><h3><span class="num">2</span>A language mismatch</h3><p>The customer base is mixed — local Norwegians, English-speaking visitors, and an Arabic-speaking immigrant community. A single-language site quietly excludes part of it.</p></div>
+      <div class="gcard"><h3><span class="num">3</span>No trust signals</h3><p>New customers can't see the food, the place, or any reason to pick it over the chain nearby.</p></div>
+    </div>
+    <div class="callout ember reveal"><div class="q">The goal isn't a pretty website. It's turning a phone search into a visit.</div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">03 — Goals</div>
+    <h2 class="reveal">What this site had to do</h2>
+    <div class="cards reveal" style="margin-top:34px">
+      <div class="dec" style="border-top:none;padding-top:0"><div class="n">A</div><div><h3>Orient in 15 seconds</h3><p>A first-time visitor should grasp what this is, what they serve, and how to get there — fast, on a phone, probably hungry.</p></div></div>
+      <div class="dec"><div class="n">B</div><div><h3>Serve three audiences, one site</h3><p>Reach Norwegian, English and Arabic speakers without building or maintaining three separate sites.</p></div></div>
+      <div class="dec"><div class="n">C</div><div><h3>Stay realistic to run</h3><p>Simple enough for a small, non-technical owner to keep prices and hours up to date without a developer.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">04 — Research &amp; discovery</div>
+    <h2 class="reveal">Grounding the design before drawing it</h2>
+    <p class="reveal">A concept project, so no formal study. Decisions were grounded in a competitor scan, a heuristic read of the category, and direct knowledge of the local immigrant audience. <span class="fill">[If you spoke to the owner or any customers, say so here — even 3 informal chats beats none.]</span></p>
+    <div class="callout reveal"><div class="label">Key insight</div><div class="q">Language isn't a feature bolted on at the end. It's the core UX problem.</div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">05 — Key design decisions</div>
+    <h2 class="reveal">The thinking, not just the result</h2>
+    <div class="reveal" style="margin-top:26px">
+      <div class="dec"><div class="n">01</div><div>
+        <h3>Trilingual — with a clear default</h3>
+        <p>Norwegian as default (broadest local audience), with one-tap switching to English and Arabic.</p>
+        <div class="rej">Considered auto-detecting language from the browser — <b>rejected.</b> Auto-switching surprises users and breaks trust. An explicit, visible toggle keeps the person in control.</div>
+      </div></div>
+      <div class="dec"><div class="n">02</div><div>
+        <h3>Arabic done properly: RTL, not just translated</h3>
+        <p>The Arabic version mirrors the layout right-to-left — navigation, alignment and icons flipped — rather than pouring translated text into a left-to-right shell.</p>
+        <div class="rej">This is the detail that separates real multilingual design from a <b>Google-Translate afterthought.</b></div>
+      </div></div>
+      <div class="dec"><div class="n">03</div><div>
+        <h3>Menu-first information architecture</h3>
+        <p>The most-wanted thing is the menu, so it sits one tap from the hero — not buried under "About us." Categories and prices visible up front.</p>
+      </div></div>
+      <div class="dec"><div class="n">04</div><div>
+        <h3>Trust through real content</h3>
+        <p>Photos of the actual food and the place, clear hours, a map, and a tap-to-call number. For a small local spot, those do more for conversion than any clever animation.</p>
+      </div></div>
+      <div class="dec"><div class="n">05</div><div>
+        <h3>Built to be maintainable</h3>
+        <p>Structured simply enough that a non-technical owner can change a price or an opening hour without a developer. Design isn't only how it looks — it's whether it survives after handoff.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap wide">
+    <div class="wrap" style="padding:0">
+      <div class="label reveal">06 — The solution</div>
+      <h2 class="reveal">From blank result to a real first impression</h2>
+      <p class="reveal"><b>Before:</b> no real site — an empty search result. &nbsp; <b>After:</b> a mobile-first, trilingual site with the menu one tap away.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="ph"><div class="ico">&#9638;</div><div class="pl">Home / hero — first screen, language toggle, menu call-to-action</div><div class="sz">drop screenshot here</div></div>
+      <div class="ph"><div class="ico">&#9776;</div><div class="pl">Menu — categories, items, prices visible</div><div class="sz">drop screenshot here</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap wide">
+    <div class="wrap" style="padding:0">
+      <div class="label reveal">06 — Language parity</div>
+      <h2 class="reveal">Same site, mirrored.</h2>
+      <p class="reveal">The strongest proof of the multilingual work is seeing it side by side: the layout doesn't just translate — it flips direction for Arabic.</p>
+    </div>
+    <div class="compare reveal">
+      <div>
+        <div class="head"><span>Norwegian</span><span class="arr">LTR &rarr;</span></div>
+        <div class="ph"><div class="ico">&#9636;</div><div class="pl">Norwegian view (left-to-right)</div><div class="sz">screenshot</div></div>
+      </div>
+      <div>
+        <div class="head" style="direction:rtl"><span>العربية</span><span class="arr">&larr; RTL</span></div>
+        <div class="ph"><div class="ico">&#9636;</div><div class="pl">Arabic view (mirrored, right-to-left)</div><div class="sz">screenshot</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">07 — Design system</div>
+    <h2 class="reveal">A small, warm system</h2>
+    <p class="reveal">Colour pulled from the restaurant's own world — warm, appetising — kept disciplined against a clean neutral base. <span class="fill">[Swap in your real palette + reasoning.]</span></p>
+    <div class="sw-row reveal">
+      <div class="sw"><div class="chip" style="background:#CE4626"></div><div class="m"><div class="nm">Ember</div><div class="hex">#CE4626</div></div></div>
+      <div class="sw"><div class="chip" style="background:#E0902E"></div><div class="m"><div class="nm">Amber</div><div class="hex">#E0902E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#33414C"></div><div class="m"><div class="nm">Slate</div><div class="hex">#33414C</div></div></div>
+      <div class="sw"><div class="chip" style="background:#1A1613"></div><div class="m"><div class="nm">Ink</div><div class="hex">#1A1613</div></div></div>
+      <div class="sw"><div class="chip" style="background:#FAF8F4;border-bottom:1px solid var(--line)"></div><div class="m"><div class="nm">Paper</div><div class="hex">#FAF8F4</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">08 — Impact</div>
+    <h2 class="reveal">What it's built to do</h2>
+    <p class="reveal">A concept has no live metrics — so here's what the design is built to achieve, tied to the decisions above.</p>
+    <ul class="clean reveal">
+      <li><span class="b">—</span>Turn an empty search result into a clear path to visit.</li>
+      <li><span class="b">—</span>Reach segments a single-language site would miss.</li>
+      <li><span class="b">—</span>Hand a non-technical owner something they can maintain.</li>
+    </ul>
+    <p class="reveal"><span class="fill">[If you show it to the owner and get any reaction, add one real quote here. One sentence of real feedback beats a paragraph of speculation.]</span></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">09 — Reflection</div>
+    <h2 class="reveal">What I'd do differently</h2>
+    <div class="cards reveal" style="margin-top:30px">
+      <div class="dec" style="border-top:none;padding-top:0"><div class="n" style="font-size:28px">&#9312;</div><div><p style="margin-top:0">Validate the language assumption with a few real conversations <em>before</em> designing, not after.</p></div></div>
+      <div class="dec"><div class="n" style="font-size:28px">&#9313;</div><div><p style="margin-top:0">I scoped online ordering and booking <em>out</em> of v1 to keep it shippable. Knowing what to leave out is part of the job.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cs-foot reveal">
+  <div class="label" style="color:var(--amber);justify-content:center;display:flex">Next</div>
+  <h2>See the other case study</h2>
+  <p>Welscome — a concept app helping new immigrants navigate life in Norway.</p>
+  <a href="welscome.html" class="btn">View Welscome &rarr;</a>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welscome — Case Study · Mohamed Sherif</title>
+<meta name="description" content="A concept app helping new immigrants navigate life in Norway. UX case study by Mohamed Sherif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Welscome carries its own Nordic Blue system */
+  :root{
+    --paper:#F7FAFF; --ink:#0E1C2E; --deep:#1B3A6B; --blue:#2E7CF6;
+    --soft:#EEF4FF; --muted:#5C6B82; --line:#DCE6F5; --card:#FFFFFF;
+    --sg:'Space Grotesk',sans-serif; --in:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--in);line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--blue);color:#fff}
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px}
+  .wide{max-width:1080px}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(247,250,255,.86);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1080px;margin:0 auto;padding:0 28px;display:flex;justify-content:space-between;
+    align-items:center;height:74px}
+  .logo{font-family:var(--sg);font-weight:700;font-size:21px;letter-spacing:-.3px}
+  .logo span{color:var(--blue)}
+  .back{font-family:var(--sg);font-weight:500;font-size:15px;color:var(--deep);
+    display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+  .back:hover{color:var(--blue)}
+  .back:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:3px}
+
+  .eyebrow,.label{font-family:var(--sg);font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--blue)}
+  .label{font-size:14px;letter-spacing:2px;margin-bottom:18px}
+
+  .cs-hero{padding:80px 0 56px}
+  .tagpill{display:inline-flex;align-items:center;gap:9px;font-family:var(--sg);font-weight:500;
+    font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--deep);
+    border:1.5px solid var(--deep);border-radius:100px;padding:7px 16px}
+  .tagpill .dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+  h1{font-family:var(--sg);font-weight:600;font-size:clamp(38px,6.5vw,68px);line-height:1.02;
+    letter-spacing:-1.5px;margin:26px 0 0}
+  .sub{font-size:clamp(18px,2.4vw,23px);color:#33445c;margin-top:24px;max-width:60ch}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);padding:30px 0;margin-top:46px}
+  .meta .k{font-family:var(--sg);font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .meta .v{font-family:var(--sg);font-weight:600;font-size:17px;margin-top:6px}
+
+  .block{padding:54px 0}
+  h2{font-family:var(--sg);font-weight:600;font-size:clamp(26px,4vw,40px);letter-spacing:-.6px;line-height:1.1}
+  h3{font-family:var(--sg);font-weight:600;font-size:23px;letter-spacing:-.3px;margin-bottom:8px}
+  p{font-size:18px;color:#33445c;margin-top:18px;max-width:64ch}
+  .lead{font-size:clamp(19px,2.4vw,22px)}
+  .fill{color:var(--blue);font-weight:600;background:rgba(46,124,246,.1);padding:1px 7px;border-radius:5px}
+
+  .callout{background:var(--ink);color:var(--soft);border-radius:18px;padding:38px 40px;margin-top:30px}
+  .callout.blue{background:var(--blue);color:#fff}
+  .callout .q{font-family:var(--sg);font-weight:500;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.4px}
+  .callout .label{color:#9DC0FF;margin-bottom:12px}
+
+  .ph{border:2px dashed #B9CBE8;border-radius:14px;background:
+    repeating-linear-gradient(45deg,#EAF1FC,#EAF1FC 14px,#F2F6FD 14px,#F2F6FD 28px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    color:#8AA0C2;min-height:300px;text-align:center;padding:24px}
+  .ph .ico{font-size:38px;opacity:.75}
+  .ph .pl{font-family:var(--sg);font-weight:500;font-size:16px;color:#7790b3}
+  .ph .sz{font-family:var(--sg);font-size:13px;letter-spacing:1px;color:#A6B8D6}
+  .stack{display:grid;gap:22px;margin-top:30px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+
+  .cs-foot{background:var(--ink);color:var(--soft);text-align:center;padding:clamp(50px,7vw,80px) 28px;
+    border-radius:28px;margin:30px auto 60px;max-width:1024px}
+  .cs-foot h2{color:#fff}
+  .cs-foot p{color:#9DB2D2;margin:18px auto 30px;max-width:42ch}
+  .cs-foot .btn{font-family:var(--sg);font-weight:500;font-size:16px;padding:15px 30px;border-radius:100px;
+    background:var(--blue);color:#fff;display:inline-block;transition:background .2s}
+  .cs-foot .btn:hover{background:#5A9BFF}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+  @media (max-width:680px){.meta{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.block{padding:42px 0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">Mohamed<span>.</span></a>
+    <a href="index.html" class="back"><span style="color:var(--blue);font-weight:600">&larr;</span> Back to work</a>
+  </div>
+</nav>
+
+<header class="cs-hero">
+  <div class="wrap">
+    <span class="tagpill reveal"><span class="dot"></span>Concept Project</span>
+    <h1 class="reveal">Welscome</h1>
+    <p class="sub reveal">A concept app helping new immigrants navigate life in Norway — onboarding, public services and integration in one calm, clear place.</p>
+    <div class="meta reveal">
+      <div><div class="k">Role</div><div class="v">UX / UI Designer</div></div>
+      <div><div class="k">Type</div><div class="v">Self-initiated</div></div>
+      <div><div class="k">Timeline</div><div class="v"><span class="fill">[timeline]</span></div></div>
+      <div><div class="k">Tools</div><div class="v"><span class="fill">[Figma]</span></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap wide reveal">
+  <div class="ph" style="min-height:440px">
+    <div class="ico">&#9638;</div>
+    <div class="pl">Hero mockup — Welscome app screens</div>
+    <div class="sz">drop your strongest screenshot here</div>
+  </div>
+</div>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">01 — Overview</div>
+    <h2 class="reveal">Arriving in a new country is a UX problem</h2>
+    <p class="lead reveal"><span class="fill">[Write 2–3 sentences: what Welscome is, who it's for, and the one question the project set out to answer. Keep the honest "concept" framing.]</span></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">02 — The problem</div>
+    <h2 class="reveal"><span class="fill">[The core problem in one line]</span></h2>
+    <p class="reveal"><span class="fill">[Describe the real friction new immigrants face: scattered information, language barriers, bureaucracy. Why does it matter?]</span></p>
+    <div class="callout blue reveal"><div class="q"><span class="fill" style="color:#fff;background:rgba(255,255,255,.15)">[A sharp one-sentence statement of the goal.]</span></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">03 — Research &amp; discovery</div>
+    <h2 class="reveal">What I learned before designing</h2>
+    <p class="reveal"><span class="fill">[Your research basis — interviews, your own lived experience as an immigrant in Norway, competitor scan. Be honest about what was real vs assumed.]</span></p>
+    <div class="callout reveal"><div class="label">Key insight</div><div class="q"><span class="fill" style="color:#fff;background:rgba(255,255,255,.12)">[The one insight that shaped the whole design.]</span></div></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">04 — Key design decisions</div>
+    <h2 class="reveal">The thinking, not just the result</h2>
+    <p class="reveal"><span class="fill">[For each major decision: what you chose, and what you considered and rejected — this is the section that gets you hired. Aim for 3–5 decisions.]</span></p>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap wide">
+    <div class="wrap" style="padding:0">
+      <div class="label reveal">05 — The solution</div>
+      <h2 class="reveal">How it works</h2>
+    </div>
+    <div class="two reveal">
+      <div class="ph"><div class="ico">&#9638;</div><div class="pl">Screen 1 — onboarding</div><div class="sz">screenshot</div></div>
+      <div class="ph"><div class="ico">&#9638;</div><div class="pl">Screen 2 — services</div><div class="sz">screenshot</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="label reveal">06 — Reflection</div>
+    <h2 class="reveal">What I'd do differently</h2>
+    <p class="reveal"><span class="fill">[2 honest points — a limitation, and what you'd test or change next.]</span></p>
+  </div>
+</section>
+
+<div class="cs-foot reveal">
+  <div class="label" style="color:#9DC0FF;justify-content:center;display:flex">Next</div>
+  <h2>See the other case study</h2>
+  <p>Istanbul Pizza og Kebab — a trilingual website for a real local restaurant.</p>
+  <a href="istanbul.html" class="btn">View Istanbul &rarr;</a>
+</div>
+
+<script>
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
